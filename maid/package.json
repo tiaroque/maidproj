@@ -3,13 +3,15 @@
   "version": "0.0.0",
   "scripts": {
     "start": "ng serve --configuration development",
+    "prebuild": "node scripts/check-i18n.mjs",
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint",
     "typecheck:sw": "tsc -p src/sw/jsconfig.json",
     "generate:avatars": "python3 scripts/generate-avatars.py",
     "generate:og": "node scripts/generate-og-images.mjs",
-    "i18n:compile": "node scripts/build-locale-messages.mjs"
+    "i18n:compile": "node scripts/build-locale-messages.mjs",
+    "check-i18n": "node scripts/check-i18n.mjs"
   },
   "private": true,
   "dependencies": {

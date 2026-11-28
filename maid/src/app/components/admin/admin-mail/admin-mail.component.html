@@ -94,7 +94,7 @@
           } @else if (audience() === 'one') {
             {{ "adminMail.previewMissing" | translate }}
           } @else {
-            {{ "adminMail.previewAll" | translate: { count: found.count } }}
+            {{ "adminMail.previewAll" | countKey: found.count | translate: { count: found.count } }}
           }
         </p>
       }

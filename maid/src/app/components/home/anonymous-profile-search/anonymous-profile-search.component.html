@@ -48,7 +48,7 @@
         <p
           class="mt-6 inline-flex rounded-full border border-[#7fd8c3]/35 bg-white/8 px-4 py-1.5 text-sm font-semibold text-[#7fd8c3]"
         >
-          {{ "list.showingMembers" | translate: { count: list().length } }}
+          {{ "list.showingMembers" | countKey: list().length | translate: { count: list().length } }}
         </p>
       }
     </div>

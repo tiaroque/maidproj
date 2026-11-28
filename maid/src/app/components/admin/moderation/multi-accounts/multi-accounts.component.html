@@ -58,6 +58,7 @@
                 } @else {
                   {{
                     "multiAccounts.accountsCount"
+                      | countKey: activeCount(cluster)
                       | translate: { count: activeCount(cluster) }
                   }}
                 }

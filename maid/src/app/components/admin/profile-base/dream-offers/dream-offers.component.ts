@@ -23,10 +23,12 @@ import { tap } from 'rxjs';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { ChatStore } from '../../../../services/admin/signals/store';
 import { AuthService } from '../../../../services/auth.service';
+import { CountKeyPipe } from '../../../../utils/count-key';
 
 @Component({
   selector: 'app-dream-offers',
   imports: [
+    CountKeyPipe,
     A11yModule,
     MatButtonModule,
     MatDialogModule,

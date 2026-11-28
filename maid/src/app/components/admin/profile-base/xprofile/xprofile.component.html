@@ -78,6 +78,7 @@
             ·
             {{
               "profileEdit.photoCount"
+                | countKey: progress().photoCount
                 | translate: { count: progress().photoCount }
             }}
           </p>
@@ -94,6 +95,7 @@
           @if (progress().requiredMissing > 0) {
             {{
               "profileEdit.requiredMissing"
+                | countKey: progress().requiredMissing
                 | translate: { count: progress().requiredMissing }
             }}
           } @else {

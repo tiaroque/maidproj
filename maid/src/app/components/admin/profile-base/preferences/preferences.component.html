@@ -8,7 +8,7 @@
         </h1>
       </div>
       <span class="ad-badge">
-        {{ "blockedCount" | translate: { count: blockedUsers().length } }}
+        {{ "blockedCount" | countKey: blockedUsers().length | translate: { count: blockedUsers().length } }}
       </span>
     </div>
 
@@ -40,7 +40,7 @@
       </div>
     } @else {
       <section class="ad-card">
-        <ul class="flex flex-wrap gap-2" aria-label="Blocked profiles">
+        <ul class="flex flex-wrap gap-2" [attr.aria-label]="'preferencesScreen.blockedProfile' | translate">
           @for (user of blockedUsers(); track user.blockedUser.uid) {
             <li class="filter-chip">
               <span class="filter-chip-icon relative overflow-hidden" aria-hidden="true">

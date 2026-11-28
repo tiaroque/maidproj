@@ -46,6 +46,7 @@ import {
   VerificationService,
   VerificationStatus,
 } from '../../../../services/verification.service';
+import { CountKeyPipe } from '../../../../utils/count-key';
 
 @Component({
   selector: 'app-upload',
@@ -54,6 +55,7 @@ import {
   // host: { class: 'border-r-2 border-color block h-full' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    CountKeyPipe,
     NgOptimizedImage,
     MatProgressBarModule,
     MatButtonModule,

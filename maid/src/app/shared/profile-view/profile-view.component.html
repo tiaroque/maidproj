@@ -82,6 +82,7 @@
               <span class="text-(--mat-sys-on-surface-variant)">
                 {{
                   "profileView.experienceLine"
+                    | countKey: user().experienceYears
                     | translate: { count: user().experienceYears }
                 }}
               </span>
@@ -266,6 +267,7 @@
           <p class="text-xs text-(--mat-sys-on-surface-variant)">
             {{
               "profileView.missingCount"
+                | countKey: completeness().missing
                 | translate: { count: completeness().missing }
             }}
           </p>
@@ -328,7 +330,7 @@
           </span>
           @if (photosRemaining() > 0) {
             <span>
-              {{ "photosRemaining" | translate: { count: photosRemaining() } }}
+              {{ "photosRemaining" | countKey: photosRemaining() | translate: { count: photosRemaining() } }}
             </span>
           }
         </div>
@@ -492,7 +494,7 @@
         </h2>
         @if (showProgress()) {
           <p class="text-sm tabular-nums text-(--mat-sys-on-surface-variant)">
-            {{ "posts.count" | translate: { count: offerItems().length } }}
+            {{ "posts.count" | countKey: offerItems().length | translate: { count: offerItems().length } }}
           </p>
         }
       </div>
@@ -553,6 +555,7 @@
           ·
           {{
             "profileView.missingCount"
+              | countKey: facts().length - factsFilled()
               | translate: { count: facts().length - factsFilled() }
           }}
         </p>

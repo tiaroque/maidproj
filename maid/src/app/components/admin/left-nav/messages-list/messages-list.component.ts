@@ -32,6 +32,7 @@ import { LanguageService } from '../../../../services/shared/language-service.se
 import { ProfileAvatarComponent } from '../../../../shared/profile-avatar/profile-avatar.component';
 import { InfiniteScroll2Component } from '../../../../shared/infinite-scroll-natham/infinite-scroll-nathan.component';
 import { ConversationFiltersComponent } from './conversation-filters.component';
+import { CountKeyPipe } from '../../../../utils/count-key';
 
 @Component({
   selector: 'app-messages-list',
@@ -39,6 +40,7 @@ import { ConversationFiltersComponent } from './conversation-filters.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { class: 'block h-full overflow-y-auto' },
   imports: [
+    CountKeyPipe,
     NgOptimizedImage,
     RouterLink,
     RouterLinkActive,

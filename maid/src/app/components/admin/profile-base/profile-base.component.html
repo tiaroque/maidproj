@@ -2,7 +2,7 @@
 
 <!-- Left Side Menu  -->
 <ng-template cdkPortal>
-  <nav class="side-nav p-2" aria-label="Profile">
+  <nav class="side-nav p-2" [attr.aria-label]="'tabs.profile' | translate">
     <a
       [routerLinkActive]="['menu-active']"
       [routerLinkActiveOptions]="{ exact: true }"

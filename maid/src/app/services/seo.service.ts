@@ -18,6 +18,7 @@ import {
   ResolvedBrowseLocation,
   SERVICE_SLUGS,
 } from '../utils/browse-locations';
+import { countKey } from '../utils/count-key';
 
 const SITE_ORIGIN = 'https://www.linpura.com';
 
@@ -68,12 +69,18 @@ export class SeoService {
             'browse.seoDescriptionService',
             'browse.factsRate',
             'browse.factsSingleRate',
+            'browse.factsSingleRateOne',
             'browse.facts',
+            'browse.factsOne',
             'browse.factsCount',
+            'browse.factsCountOne',
             'browse.factsServiceRate',
             'browse.factsServiceSingleRate',
+            'browse.factsServiceSingleRateOne',
             'browse.factsService',
+            'browse.factsServiceOne',
             'browse.factsCountry',
+            'browse.factsCountryOne',
             'auth.createAccountTitle',
             'auth.heroLine',
             'auth.welcomeBack',
@@ -301,8 +308,13 @@ export class SeoService {
     if (!fact) {
       return '';
     }
-    const line = this.textWith(fact.key, fact.params);
-    return line === fact.key ? '' : this.clip(line);
+    const key = countKey(
+      fact.key,
+      fact.params['count'],
+      this.translate.getCurrentLang(),
+    );
+    const line = this.textWith(key, fact.params);
+    return line === key ? '' : this.clip(line);
   }
 
   private profileJsonLd(

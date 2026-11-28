@@ -26,10 +26,12 @@ import {
   slugifyLocation,
 } from '../../../utils/browse-locations';
 import { BrowseLocationsService } from '../../../services/shared/browse-locations.service';
+import { CountKeyPipe, countKey } from '../../../utils/count-key';
 
 @Component({
   selector: 'app-anonymous-profile-search',
   imports: [
+    CountKeyPipe,
     NgOptimizedImage,
     HeaderComponent,
     QuickSearchComponent,
@@ -124,7 +126,10 @@ export class AnonymousProfileSearchComponent {
     if (!fact) {
       return '';
     }
-    const line = this.translateService.instant(fact.key, fact.params);
+    const line = this.translateService.instant(
+      countKey(fact.key, fact.params['count'], this.translateService.getCurrentLang()),
+      fact.params,
+    );
     return typeof line === 'string' && line !== fact.key ? line : '';
   });
 

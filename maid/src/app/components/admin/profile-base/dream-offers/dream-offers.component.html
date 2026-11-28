@@ -15,7 +15,7 @@
         </p>
       </div>
       <span class="ad-badge">
-        {{ "posts.count" | translate: { count: offersKeywords().length } }}
+        {{ "posts.count" | countKey: offersKeywords().length | translate: { count: offersKeywords().length } }}
       </span>
     </div>
 

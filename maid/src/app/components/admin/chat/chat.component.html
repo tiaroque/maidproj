@@ -65,8 +65,8 @@
       </a>
       <button
         id="chat-settings"
-        aria-label="chat settings toggle"
-        title="chat settings"
+        [attr.aria-label]="'chatScreen.settings' | translate"
+        [title]="'chatScreen.settings' | translate"
         role="button"
         mat-icon-button
         #menuTrigger="matMenuTrigger"
@@ -120,8 +120,6 @@
         </button>
         <button
           id="toggle-favorite"
-          aria-label="toggle favorite"
-          title="toggle favorite"
           role="menuitem"
           mat-menu-item
           (click)="toggleFavorite()"
@@ -168,8 +166,6 @@
         <div class="app-menu-divider" role="separator"></div>
         <button
           id="block-user"
-          aria-label="block user"
-          title="block user"
           role="menuitem"
           mat-menu-item
           class="app-menu-danger"
@@ -439,8 +435,8 @@
       >
         <button
           id="scroll-to-bottom"
-          aria-label="scroll to bottom"
-          title="scroll to bottom"
+          [attr.aria-label]="'chatScreen.scrollToBottom' | translate"
+          [title]="'chatScreen.scrollToBottom' | translate"
           role="button"
           mat-fab
           extended
@@ -497,8 +493,8 @@
         <div class="z-20 flex items-center justify-center">
           <button
             id="upload-chat-photo"
-            aria-label="upload chat photo"
-            title="upload chat photo"
+            [attr.aria-label]="'chatScreen.sendPhoto' | translate"
+            [title]="'chatScreen.sendPhoto' | translate"
             role="button"
             mat-icon-button
             (click)="uploader.click()"
@@ -544,8 +540,8 @@
                put the panel in its place. -->
           <button
             id="toggle-emoji-panel"
-            aria-label="toggle emoji panel"
-            title="emojis"
+            [attr.aria-label]="'chatScreen.emojis' | translate"
+            [title]="'chatScreen.emojis' | translate"
             (mouseenter)="isHoverEmojiButton = true"
             (mouseleave)="isHoverEmojiButton = false"
             mat-icon-button
@@ -682,8 +678,6 @@
     <div mat-dialog-actions align="end">
       <button
         id="cancel-block-user"
-        aria-label="cancel block user"
-        title="cancel block user"
         role="button"
         mat-button
         [mat-dialog-close]="false"
@@ -692,8 +686,6 @@
       </button>
       <button
         id="confirm-block-user"
-        aria-label="confirm block user"
-        title="confirm block user"
         role="button"
         mat-button
         [mat-dialog-close]="true"

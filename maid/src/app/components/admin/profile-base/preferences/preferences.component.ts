@@ -35,9 +35,11 @@ import {
   TranslatePipe,
   TranslateService,
 } from '@ngx-translate/core';
+import { CountKeyPipe } from '../../../../utils/count-key';
 @Component({
   selector: 'app-preferences',
   imports: [
+    CountKeyPipe,
     NgOptimizedImage,
     ReactiveFormsModule,
     MatButtonModule,

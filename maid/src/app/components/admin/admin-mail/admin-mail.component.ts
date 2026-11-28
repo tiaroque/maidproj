@@ -18,12 +18,14 @@ import {
 } from '../../../services/admin-mail.service';
 import { UtilsService } from '../../../services/utils.service';
 import { VerificationService } from '../../../services/verification.service';
+import { CountKeyPipe, countKey } from '../../../utils/count-key';
 
 @Component({
   selector: 'app-admin-mail',
   templateUrl: './admin-mail.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    CountKeyPipe,
     MatFormField,
     MatLabel,
     MatHint,
@@ -124,7 +126,14 @@ export class AdminMailComponent implements OnInit {
         return;
       }
       const confirmed = window.confirm(
-        this.translateService.instant('adminMail.confirmAll', { count }),
+        this.translateService.instant(
+          countKey(
+            'adminMail.confirmAll',
+            count,
+            this.translateService.getCurrentLang(),
+          ),
+          { count },
+        ),
       );
       if (!confirmed) {
         return;

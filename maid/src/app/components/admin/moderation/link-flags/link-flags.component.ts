@@ -16,12 +16,19 @@ import {
 } from '../../../../services/link-flag.service';
 import { MultiAccountService } from '../../../../services/multi-account.service';
 import { UtilsService } from '../../../../services/utils.service';
+import { CountKeyPipe } from '../../../../utils/count-key';
 
 @Component({
   selector: 'app-link-flags',
   templateUrl: './link-flags.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatProgressSpinner, RouterLink, TranslatePipe],
+  imports: [
+    CountKeyPipe,
+    DatePipe,
+    MatProgressSpinner,
+    RouterLink,
+    TranslatePipe,
+  ],
 })
 export class LinkFlagsComponent implements OnInit {
   private linkFlagService = inject(LinkFlagService);

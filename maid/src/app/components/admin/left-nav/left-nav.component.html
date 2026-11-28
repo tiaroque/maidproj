@@ -21,8 +21,8 @@
     <button
       class="shrink-0"
       id="menu-open"
-      aria-label="left-side menu open"
-      title="left-side menu open"
+      [attr.aria-label]="'header.openMenu' | translate"
+      [title]="'header.openMenu' | translate"
       role="button"
       mat-icon-button
       [hidden]="menuOpen()"
@@ -43,8 +43,8 @@
     <button
       class="shrink-0"
       id="toggle-menu"
-      aria-label="toggle menu"
-      title="toggle menu"
+      [attr.aria-label]="'header.closeMenu' | translate"
+      [title]="'header.closeMenu' | translate"
       role="button"
       mat-icon-button
       [hidden]="!menuOpen()"

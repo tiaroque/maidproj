@@ -80,7 +80,7 @@
               [matBadge]="unread > 99 ? '99+' : unread"
               [matBadgeHidden]="!unread"
               [matBadgeDescription]="
-                'tabs.chatUnread' | translate: { count: unread }
+                'tabs.chatUnread' | countKey: unread | translate: { count: unread }
               "
             >
               <svg

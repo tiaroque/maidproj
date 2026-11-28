@@ -26,7 +26,7 @@
     "
     (fetchMore)="loadMoreUsers()"
   >
-    <nav class="side-nav p-2" aria-label="Conversations">
+    <nav class="side-nav p-2" [attr.aria-label]="'chatScreen.conversations' | translate">
       @for (cv of visibleConversations(); track cv._id) {
         @let lastMsg = cv.lastMsg;
         @let msg = $safeNavigationMigration(lastMsg?.message);
@@ -233,7 +233,7 @@
                 <div
                   class="flex h-4.5 min-w-4.5 shrink-0 items-center justify-center rounded-full bg-(--mat-sys-primary) px-1 text-[11px] leading-none font-bold text-(--mat-sys-on-primary)"
                   [attr.aria-label]="
-                    'tabs.chatUnread' | translate: { count: cv.unreadCount }
+                    'tabs.chatUnread' | countKey: cv.unreadCount | translate: { count: cv.unreadCount }
                   "
                 >
                   {{ count }}

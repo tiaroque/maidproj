@@ -12,7 +12,7 @@
         }}
         @if (emptySlots().length && album().length > 0) {
           ·
-          {{ "photosRemaining" | translate: { count: emptySlots().length } }}
+          {{ "photosRemaining" | countKey: emptySlots().length | translate: { count: emptySlots().length } }}
         }
       </p>
     </div>

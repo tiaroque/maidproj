@@ -1,4 +1,4 @@
-<nav [class]="navClass()" aria-label="Languages">
+<nav [class]="navClass()" [attr.aria-label]="'header.languages' | translate">
   @for (lang of languages(); track lang.code) {
     <a
       (click)="clickedLink($event)"

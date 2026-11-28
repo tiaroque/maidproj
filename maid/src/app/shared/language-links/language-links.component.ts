@@ -14,6 +14,7 @@ import { APP_LOCALES } from '../../../locale/compiled-locale';
 import { LanguageService } from '../../services/shared/language-service.service';
 import { localeSwitchHref } from '../../utils/locale-href';
 import { FlagComponent } from '../flag/flag.component';
+import { TranslatePipe } from '@ngx-translate/core';
 
 interface LanguageItem {
   code: string;
@@ -22,7 +23,7 @@ interface LanguageItem {
 
 @Component({
   selector: 'app-language-links',
-  imports: [FlagComponent],
+  imports: [FlagComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.Eager,
   templateUrl: './language-links.component.html',
   host: { class: 'block w-full' },

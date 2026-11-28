@@ -38,12 +38,14 @@ import { DatingCardComponent } from './dating-card/dating-card.component';
 import { ListSkeletonComponent } from './list-skeleton/list-skeleton.component';
 import { InfiniteScroll2Component } from '../../../shared/infinite-scroll-natham/infinite-scroll-nathan.component';
 import { Router } from '@angular/router';
+import { CountKeyPipe } from '../../../utils/count-key';
 @Component({
   selector: 'app-list',
   templateUrl: './list.component.html',
   host: { class: 'block' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    CountKeyPipe,
     NgOptimizedImage,
     ListFilteringComponent,
     PortalModule,

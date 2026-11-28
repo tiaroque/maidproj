@@ -8,7 +8,7 @@
     </div>
     @if (shownCount()) {
       <span class="ad-badge">
-        {{ "list.showingMembers" | translate: { count: shownCount() } }}
+        {{ "list.showingMembers" | countKey: shownCount() | translate: { count: shownCount() } }}
       </span>
     }
   </div>
@@ -146,6 +146,7 @@
             <span class="mt-1 block">
               {{
                 "list.filtersActive"
+                  | countKey: storeChat.appliedFiltersList().length
                   | translate: { count: storeChat.appliedFiltersList().length }
               }}
             </span>

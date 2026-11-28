@@ -40,6 +40,7 @@ import { ListService } from '../../services/admin/list.service';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { VerifiedBadgeComponent } from '../verified-badge/verified-badge.component';
+import { CountKeyPipe, countKey } from '../../utils/count-key';
 
 export type UserProfileModel = UserModel & { locationName: string } & {
   countryName: string;
@@ -64,6 +65,7 @@ export interface ProfilePhotoSlot {
 @Component({
   selector: 'app-profile-view',
   imports: [
+    CountKeyPipe,
     ProfileAvatarComponent,
     TranslatePipe,
     S3UrlPipe,
@@ -205,7 +207,9 @@ export class ProfileViewComponent implements OnInit, OnDestroy {
     const t = (key: string) => this.translateService.instant(key) as string;
     const experience =
       profile.experienceYears != null
-        ? this.translateService.instant('profileView.yearsCount', {
+        ? this.translateService.instant(
+            countKey('profileView.yearsCount', profile.experienceYears, this.translateService.getCurrentLang()),
+            {
             count: profile.experienceYears,
           })
         : '';

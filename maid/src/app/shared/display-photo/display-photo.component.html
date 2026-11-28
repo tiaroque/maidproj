@@ -19,7 +19,7 @@
     <!-- set "--mat-dialog-container-max-width" dynamically -->
     <img
       #image
-      alt="image"
+      [alt]="'photo' | translate"
       (load)="imageLoaded(image)"
       ngSrc="{{ data.imageSrc }}"
       loading="lazy"

@@ -35,6 +35,7 @@ import { LanguageLinksComponent } from '../../../shared/language-links/language-
 import { LanguageSelectorComponent } from '../../../shared/language-selector/language-selector.component';
 import { VerificationService } from '../../../services/verification.service';
 import { PushNotificationsService } from '../../../services/push-notifications.service';
+import { CountKeyPipe } from '../../../utils/count-key';
 
 @Component({
   selector: 'app-header-admin',
@@ -42,6 +43,7 @@ import { PushNotificationsService } from '../../../services/push-notifications.s
   styleUrl: './header-admin.component.css',
   host: { '(document:keydown.escape)': 'closeMobileMenu()' },
   imports: [
+    CountKeyPipe,
     NgClass,
     MatTabsModule,
     MatTooltipModule,

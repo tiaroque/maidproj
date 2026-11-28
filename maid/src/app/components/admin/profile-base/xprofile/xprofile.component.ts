@@ -37,12 +37,14 @@ import {
   profileFormSchema,
 } from '../../../../forms/profile-form';
 import { LanguageService } from '../../../../services/shared/language-service.service';
+import { CountKeyPipe } from '../../../../utils/count-key';
 
 @Component({
   selector: 'app-xprofile',
   templateUrl: './xprofile.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    CountKeyPipe,
     NgOptimizedImage,
     DetailsComponent,
     WorkComponent,

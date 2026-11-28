@@ -70,7 +70,7 @@
                   </span>
                   <span class="ad-card-hint">
                     @if (flag.count > 1) {
-                      {{ "linkFlags.count" | translate: { count: flag.count } }}
+                      {{ "linkFlags.count" | countKey: flag.count | translate: { count: flag.count } }}
                       ·
                     }
                     {{ flag.lastSeenAt | date: "medium" }}

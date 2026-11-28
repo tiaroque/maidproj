@@ -17,6 +17,7 @@ import {
   MultiAccountService,
 } from '../../../../services/multi-account.service';
 import { UtilsService } from '../../../../services/utils.service';
+import { CountKeyPipe } from '../../../../utils/count-key';
 
 // Mirrors the backend rule in device-tracking.service.ts.
 const hasReturningAccount = (accounts: ClusterAccount[]) => {
@@ -35,7 +36,7 @@ const hasReturningAccount = (accounts: ClusterAccount[]) => {
   selector: 'app-multi-accounts',
   templateUrl: './multi-accounts.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatProgressSpinner, RouterLink, TranslatePipe],
+  imports: [CountKeyPipe, DatePipe, MatProgressSpinner, RouterLink, TranslatePipe],
 })
 export class MultiAccountsComponent implements OnInit {
   private multiAccountService = inject(MultiAccountService);
