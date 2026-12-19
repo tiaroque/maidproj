@@ -8,6 +8,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { Location } from '@angular/common';
 import { NavigationEnd, Params, PRIMARY_OUTLET, Router } from '@angular/router';
 import { filter } from 'rxjs';
 import { APP_LOCALES } from '../../../locale/compiled-locale';
@@ -30,6 +31,7 @@ interface LanguageItem {
 })
 export class LanguageLinksComponent implements OnInit {
   private readonly router = inject(Router);
+  private readonly location = inject(Location);
   private readonly languageService = inject(LanguageService);
 
   clickedLinkEvent = output<Event>();
@@ -49,12 +51,15 @@ export class LanguageLinksComponent implements OnInit {
   constructor() {}
 
   ngOnInit(): void {
-    this.fillPage(this.router.url);
+    // The address bar, not the router URL: a missing page is shown through a
+    // skipLocationChange redirect to /not-found, and linking the other
+    // languages to /<lang>/not-found would hand crawlers those URLs.
+    this.fillPage(this.location.path());
     this.router.events
       .pipe(
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),
       )
-      .subscribe((event) => this.fillPage(event.urlAfterRedirects));
+      .subscribe(() => this.fillPage(this.location.path()));
   }
 
   fillPage(rawUrl: string) {
