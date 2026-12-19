@@ -52,8 +52,11 @@
     "browseAll": "Ver todos",
     "pageTitle": "Encuentra a un profesional de limpieza",
     "titleInLocation": "Profesionales de limpieza en {{location}}",
+    "titleInCountry": "Profesionales de limpieza {{inCountry}}",
     "leadInLocation": "Compara profesionales de limpieza verificados en {{location}} por servicio, tarifa por hora y disponibilidad.",
+    "leadInCountry": "Compara profesionales de limpieza verificados {{inCountry}} por servicio, tarifa por hora y disponibilidad.",
     "seoDescription": "Encuentra a un profesional de limpieza de confianza en {{location}} en Linpura. Compara perfiles verificados por servicio, tarifa por hora y disponibilidad, y acordad los detalles en un chat privado.",
+    "seoDescriptionCountry": "Encuentra a un profesional de limpieza de confianza {{inCountry}} en Linpura. Compara perfiles verificados por servicio, tarifa por hora y disponibilidad, y acordad los detalles en un chat privado.",
     "titleInLocationService": "{{service}} en {{location}}",
     "leadInLocationService": "Compara profesionales de limpieza verificados que ofrecen {{service}} en {{location}}.",
     "seoDescriptionService": "Reserva {{service}} en {{location}} en Linpura. Compara perfiles verificados por tarifa por hora y disponibilidad, y acordad los detalles en un chat privado.",
@@ -69,16 +72,54 @@
     "factsServiceSingleRateOne": "{{count}} profesional ofrece {{service}} en {{location}}, a {{rate}} {{currency}} por hora.",
     "factsService": "{{count}} profesionales ofrecen {{service}} en {{location}}.",
     "factsServiceOne": "{{count}} profesional ofrece {{service}} en {{location}}.",
-    "factsCountry": "{{count}} ciudades en {{country}} tienen profesionales en Linpura, entre ellas {{cities}}.",
-    "factsCountryOne": "{{count}} ciudad en {{country}} tiene profesionales en Linpura: {{cities}}.",
-    "citiesIn": "Ciudades en {{country}}",
+    "factsCountry": "{{count}} ciudades {{inCountry}} tienen profesionales en Linpura, entre ellas {{cities}}.",
+    "factsCountryOne": "{{count}} ciudad {{inCountry}} tiene profesionales en Linpura: {{cities}}.",
+    "citiesIn": "Ciudades {{inCountry}}",
     "servicesIn": "Servicios en {{location}}",
     "byCountry": "Explorar por país",
     "byLocation": "Explorar por localidad",
     "cleaners": "Profesionales",
     "clients": "Solicitudes",
     "service": "Servicio",
-    "anyService": "Cualquier servicio"
+    "anyService": "Cualquier servicio",
+    "country": {
+      "portugal": {
+        "name": "Portugal",
+        "in": "en Portugal"
+      },
+      "germany": {
+        "name": "Alemania",
+        "in": "en Alemania"
+      },
+      "france": {
+        "name": "Francia",
+        "in": "en Francia"
+      },
+      "spain": {
+        "name": "España",
+        "in": "en España"
+      },
+      "italy": {
+        "name": "Italia",
+        "in": "en Italia"
+      },
+      "switzerland": {
+        "name": "Suiza",
+        "in": "en Suiza"
+      },
+      "netherlands": {
+        "name": "Países Bajos",
+        "in": "en los Países Bajos"
+      },
+      "united-kingdom": {
+        "name": "Reino Unido",
+        "in": "en el Reino Unido"
+      },
+      "united-states": {
+        "name": "Estados Unidos",
+        "in": "en Estados Unidos"
+      }
+    }
   },
   "tabs": {
     "profile": "Perfil",

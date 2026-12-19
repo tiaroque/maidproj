@@ -76,12 +76,16 @@ export class AnonymousProfileSearchComponent {
     return type && type !== 'Cleaner' ? { type } : {};
   });
 
-  readonly locationHeading = computed(() => {
+  /** The city name on a city page; country pages use countrySlug instead. */
+  readonly locationHeading = computed(
+    () => this.browseLocation()?.location?.locationName ?? '',
+  );
+
+  // Country names are translated, with the preposition each language needs
+  // ("nos Países Baixos", "aux Pays-Bas"), under browse.country.<slug>.
+  readonly countrySlug = computed(() => {
     const resolved = this.browseLocation();
-    if (!resolved) {
-      return '';
-    }
-    return resolved.location?.locationName ?? resolved.country.name;
+    return resolved && !resolved.location ? resolved.country.slug : '';
   });
 
   // Crawlers reach the city pages through these links; the sitemap alone
@@ -122,7 +126,10 @@ export class AnonymousProfileSearchComponent {
                 .slice(0, 4)
                 .map((entry) => label(`services.${entry.service}`)),
         )
-      : countryFact(resolved.country.name, this.cities());
+      : countryFact(
+          label(`browse.country.${resolved.country.slug}.in`),
+          this.cities(),
+        );
     if (!fact) {
       return '';
     }

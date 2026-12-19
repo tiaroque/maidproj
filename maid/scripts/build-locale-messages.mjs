@@ -46,16 +46,20 @@ const lines = [
   '// Each locale build replaces these strings. Do not edit by hand.',
   'export const compiledMessages = {',
 ];
+// Keys such as country slugs ("united-kingdom") are not valid identifiers.
+const propertyName = (key) =>
+  /^[A-Za-z_$][\w$]*$/.test(key) ? key : `'${key}'`;
 const writeObject = (obj, prefix, indent) => {
   for (const [key, value] of Object.entries(obj)) {
     const id = `${prefix}${key}`;
+    const name = propertyName(key);
     if (typeof value === 'object' && value !== null) {
-      lines.push(`${indent}${key}: {`);
+      lines.push(`${indent}${name}: {`);
       writeObject(value, `${id}.`, `${indent}  `);
       lines.push(`${indent}},`);
     } else {
       lineOf.set(id, lines.length + 1);
-      lines.push(`${indent}${key}: $localize\`:@@${id}:${escapeTemplate(String(value))}\`,`);
+      lines.push(`${indent}${name}: $localize\`:@@${id}:${escapeTemplate(String(value))}\`,`);
     }
   }
 };

@@ -56,8 +56,11 @@ export const compiledMessages = {
     browseAll: $localize`:@@browse.browseAll:Browse All`,
     pageTitle: $localize`:@@browse.pageTitle:Find a cleaner`,
     titleInLocation: $localize`:@@browse.titleInLocation:Cleaners in {{location}}`,
+    titleInCountry: $localize`:@@browse.titleInCountry:Cleaners {{inCountry}}`,
     leadInLocation: $localize`:@@browse.leadInLocation:Compare verified cleaners in {{location}} by service, hourly rate and availability.`,
+    leadInCountry: $localize`:@@browse.leadInCountry:Compare verified cleaners {{inCountry}} by service, hourly rate and availability.`,
     seoDescription: $localize`:@@browse.seoDescription:Find a trusted cleaner in {{location}} on Linpura. Compare verified cleaners by service, hourly rate and availability, then agree the details in a private chat.`,
+    seoDescriptionCountry: $localize`:@@browse.seoDescriptionCountry:Find a trusted cleaner {{inCountry}} on Linpura. Compare verified cleaners by service, hourly rate and availability, then agree the details in a private chat.`,
     titleInLocationService: $localize`:@@browse.titleInLocationService:{{service}} in {{location}}`,
     leadInLocationService: $localize`:@@browse.leadInLocationService:Compare verified cleaners offering {{service}} in {{location}}.`,
     seoDescriptionService: $localize`:@@browse.seoDescriptionService:Book {{service}} in {{location}} on Linpura. Compare verified cleaners by hourly rate and availability, then agree the details in a private chat.`,
@@ -73,9 +76,9 @@ export const compiledMessages = {
     factsServiceSingleRateOne: $localize`:@@browse.factsServiceSingleRateOne:{{count}} cleaner offers {{service}} in {{location}}, at {{rate}} {{currency}} an hour.`,
     factsService: $localize`:@@browse.factsService:{{count}} cleaners offer {{service}} in {{location}}.`,
     factsServiceOne: $localize`:@@browse.factsServiceOne:{{count}} cleaner offers {{service}} in {{location}}.`,
-    factsCountry: $localize`:@@browse.factsCountry:{{count}} cities in {{country}} have cleaners on Linpura, including {{cities}}.`,
-    factsCountryOne: $localize`:@@browse.factsCountryOne:{{count}} city in {{country}} has cleaners on Linpura: {{cities}}.`,
-    citiesIn: $localize`:@@browse.citiesIn:Cities in {{country}}`,
+    factsCountry: $localize`:@@browse.factsCountry:{{count}} cities {{inCountry}} have cleaners on Linpura, including {{cities}}.`,
+    factsCountryOne: $localize`:@@browse.factsCountryOne:{{count}} city {{inCountry}} has cleaners on Linpura: {{cities}}.`,
+    citiesIn: $localize`:@@browse.citiesIn:Cities {{inCountry}}`,
     servicesIn: $localize`:@@browse.servicesIn:Services in {{location}}`,
     byCountry: $localize`:@@browse.byCountry:Browse by country`,
     byLocation: $localize`:@@browse.byLocation:Browse by location`,
@@ -83,6 +86,44 @@ export const compiledMessages = {
     clients: $localize`:@@browse.clients:Job requests`,
     service: $localize`:@@browse.service:Service`,
     anyService: $localize`:@@browse.anyService:Any service`,
+    country: {
+      portugal: {
+        name: $localize`:@@browse.country.portugal.name:Portugal`,
+        in: $localize`:@@browse.country.portugal.in:in Portugal`,
+      },
+      germany: {
+        name: $localize`:@@browse.country.germany.name:Germany`,
+        in: $localize`:@@browse.country.germany.in:in Germany`,
+      },
+      france: {
+        name: $localize`:@@browse.country.france.name:France`,
+        in: $localize`:@@browse.country.france.in:in France`,
+      },
+      spain: {
+        name: $localize`:@@browse.country.spain.name:Spain`,
+        in: $localize`:@@browse.country.spain.in:in Spain`,
+      },
+      italy: {
+        name: $localize`:@@browse.country.italy.name:Italy`,
+        in: $localize`:@@browse.country.italy.in:in Italy`,
+      },
+      switzerland: {
+        name: $localize`:@@browse.country.switzerland.name:Switzerland`,
+        in: $localize`:@@browse.country.switzerland.in:in Switzerland`,
+      },
+      netherlands: {
+        name: $localize`:@@browse.country.netherlands.name:Netherlands`,
+        in: $localize`:@@browse.country.netherlands.in:in the Netherlands`,
+      },
+      'united-kingdom': {
+        name: $localize`:@@browse.country.united-kingdom.name:United Kingdom`,
+        in: $localize`:@@browse.country.united-kingdom.in:in the United Kingdom`,
+      },
+      'united-states': {
+        name: $localize`:@@browse.country.united-states.name:United States`,
+        in: $localize`:@@browse.country.united-states.in:in the United States`,
+      },
+    },
   },
   tabs: {
     profile: $localize`:@@tabs.profile:Profile`,

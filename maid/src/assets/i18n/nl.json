@@ -52,8 +52,11 @@
     "browseAll": "Alles bekijken",
     "pageTitle": "Vind een schoonmaker",
     "titleInLocation": "Schoonmakers in {{location}}",
+    "titleInCountry": "Schoonmakers {{inCountry}}",
     "leadInLocation": "Vergelijk geverifieerde schoonmakers in {{location}} op dienst, uurtarief en beschikbaarheid.",
+    "leadInCountry": "Vergelijk geverifieerde schoonmakers {{inCountry}} op dienst, uurtarief en beschikbaarheid.",
     "seoDescription": "Vind een betrouwbare schoonmaker in {{location}} op Linpura. Vergelijk geverifieerde profielen op dienst, uurtarief en beschikbaarheid en spreek de details af in een privéchat.",
+    "seoDescriptionCountry": "Vind een betrouwbare schoonmaker {{inCountry}} op Linpura. Vergelijk geverifieerde profielen op dienst, uurtarief en beschikbaarheid en spreek de details af in een privéchat.",
     "titleInLocationService": "{{service}} in {{location}}",
     "leadInLocationService": "Vergelijk geverifieerde schoonmakers die {{service}} aanbieden in {{location}}.",
     "seoDescriptionService": "Boek {{service}} in {{location}} op Linpura. Vergelijk geverifieerde profielen op uurtarief en beschikbaarheid en spreek de details af in een privéchat.",
@@ -69,16 +72,54 @@
     "factsServiceSingleRateOne": "{{count}} schoonmaker biedt {{service}} aan in {{location}}, voor {{rate}} {{currency}} per uur.",
     "factsService": "{{count}} schoonmakers bieden {{service}} aan in {{location}}.",
     "factsServiceOne": "{{count}} schoonmaker biedt {{service}} aan in {{location}}.",
-    "factsCountry": "{{count}} steden in {{country}} hebben schoonmakers op Linpura, waaronder {{cities}}.",
-    "factsCountryOne": "{{count}} stad in {{country}} heeft schoonmakers op Linpura: {{cities}}.",
-    "citiesIn": "Steden in {{country}}",
+    "factsCountry": "{{count}} steden {{inCountry}} hebben schoonmakers op Linpura, waaronder {{cities}}.",
+    "factsCountryOne": "{{count}} stad {{inCountry}} heeft schoonmakers op Linpura: {{cities}}.",
+    "citiesIn": "Steden {{inCountry}}",
     "servicesIn": "Diensten in {{location}}",
     "byCountry": "Bekijken per land",
     "byLocation": "Bekijken per locatie",
     "cleaners": "Schoonmakers",
     "clients": "Klusaanvragen",
     "service": "Dienst",
-    "anyService": "Alle diensten"
+    "anyService": "Alle diensten",
+    "country": {
+      "portugal": {
+        "name": "Portugal",
+        "in": "in Portugal"
+      },
+      "germany": {
+        "name": "Duitsland",
+        "in": "in Duitsland"
+      },
+      "france": {
+        "name": "Frankrijk",
+        "in": "in Frankrijk"
+      },
+      "spain": {
+        "name": "Spanje",
+        "in": "in Spanje"
+      },
+      "italy": {
+        "name": "Italië",
+        "in": "in Italië"
+      },
+      "switzerland": {
+        "name": "Zwitserland",
+        "in": "in Zwitserland"
+      },
+      "netherlands": {
+        "name": "Nederland",
+        "in": "in Nederland"
+      },
+      "united-kingdom": {
+        "name": "Verenigd Koninkrijk",
+        "in": "in het Verenigd Koninkrijk"
+      },
+      "united-states": {
+        "name": "Verenigde Staten",
+        "in": "in de Verenigde Staten"
+      }
+    }
   },
   "tabs": {
     "profile": "Profiel",

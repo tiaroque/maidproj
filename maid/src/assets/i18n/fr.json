@@ -52,8 +52,11 @@
     "browseAll": "Tout parcourir",
     "pageTitle": "Trouver une aide ménagère",
     "titleInLocation": "Aides ménagères à {{location}}",
+    "titleInCountry": "Aides ménagères {{inCountry}}",
     "leadInLocation": "Comparez des aides ménagères vérifiées à {{location}} par service, tarif horaire et disponibilité.",
+    "leadInCountry": "Comparez des aides ménagères vérifiées {{inCountry}} par service, tarif horaire et disponibilité.",
     "seoDescription": "Trouvez une aide ménagère de confiance à {{location}} sur Linpura. Comparez des profils vérifiés par service, tarif horaire et disponibilité, puis convenez des détails dans une conversation privée.",
+    "seoDescriptionCountry": "Trouvez une aide ménagère de confiance {{inCountry}} sur Linpura. Comparez des profils vérifiés par service, tarif horaire et disponibilité, puis convenez des détails dans une conversation privée.",
     "titleInLocationService": "{{service}} à {{location}}",
     "leadInLocationService": "Comparez des aides ménagères vérifiées proposant {{service}} à {{location}}.",
     "seoDescriptionService": "Réservez {{service}} à {{location}} sur Linpura. Comparez des profils vérifiés par tarif horaire et disponibilité, puis convenez des détails dans une conversation privée.",
@@ -69,16 +72,54 @@
     "factsServiceSingleRateOne": "{{count}} aide ménagère propose {{service}} à {{location}}, à {{rate}} {{currency}} de l'heure.",
     "factsService": "{{count}} aides ménagères proposent {{service}} à {{location}}.",
     "factsServiceOne": "{{count}} aide ménagère propose {{service}} à {{location}}.",
-    "factsCountry": "{{count}} villes en {{country}} ont des aides ménagères sur Linpura, dont {{cities}}.",
-    "factsCountryOne": "{{count}} ville en {{country}} a des aides ménagères sur Linpura : {{cities}}.",
-    "citiesIn": "Villes en {{country}}",
+    "factsCountry": "{{count}} villes {{inCountry}} ont des aides ménagères sur Linpura, dont {{cities}}.",
+    "factsCountryOne": "{{count}} ville {{inCountry}} a des aides ménagères sur Linpura : {{cities}}.",
+    "citiesIn": "Villes {{inCountry}}",
     "servicesIn": "Services à {{location}}",
     "byCountry": "Parcourir par pays",
     "byLocation": "Parcourir par lieu",
     "cleaners": "Aides ménagères",
     "clients": "Demandes",
     "service": "Service",
-    "anyService": "Tous les services"
+    "anyService": "Tous les services",
+    "country": {
+      "portugal": {
+        "name": "Portugal",
+        "in": "au Portugal"
+      },
+      "germany": {
+        "name": "Allemagne",
+        "in": "en Allemagne"
+      },
+      "france": {
+        "name": "France",
+        "in": "en France"
+      },
+      "spain": {
+        "name": "Espagne",
+        "in": "en Espagne"
+      },
+      "italy": {
+        "name": "Italie",
+        "in": "en Italie"
+      },
+      "switzerland": {
+        "name": "Suisse",
+        "in": "en Suisse"
+      },
+      "netherlands": {
+        "name": "Pays-Bas",
+        "in": "aux Pays-Bas"
+      },
+      "united-kingdom": {
+        "name": "Royaume-Uni",
+        "in": "au Royaume-Uni"
+      },
+      "united-states": {
+        "name": "États-Unis",
+        "in": "aux États-Unis"
+      }
+    }
   },
   "tabs": {
     "profile": "Profil",

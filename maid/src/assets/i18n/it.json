@@ -52,8 +52,11 @@
     "browseAll": "Vedi tutti",
     "pageTitle": "Trova un addetto alle pulizie",
     "titleInLocation": "Addetti alle pulizie a {{location}}",
+    "titleInCountry": "Addetti alle pulizie {{inCountry}}",
     "leadInLocation": "Confronta addetti alle pulizie verificati a {{location}} per servizio, tariffa oraria e disponibilità.",
+    "leadInCountry": "Confronta addetti alle pulizie verificati {{inCountry}} per servizio, tariffa oraria e disponibilità.",
     "seoDescription": "Trova un addetto alle pulizie di fiducia a {{location}} su Linpura. Confronta profili verificati per servizio, tariffa oraria e disponibilità, poi concorda i dettagli in una chat privata.",
+    "seoDescriptionCountry": "Trova un addetto alle pulizie di fiducia {{inCountry}} su Linpura. Confronta profili verificati per servizio, tariffa oraria e disponibilità, poi concorda i dettagli in una chat privata.",
     "titleInLocationService": "{{service}} a {{location}}",
     "leadInLocationService": "Confronta addetti alle pulizie verificati che offrono {{service}} a {{location}}.",
     "seoDescriptionService": "Prenota {{service}} a {{location}} su Linpura. Confronta profili verificati per tariffa oraria e disponibilità, poi concorda i dettagli in una chat privata.",
@@ -69,16 +72,54 @@
     "factsServiceSingleRateOne": "{{count}} addetto offre {{service}} a {{location}}, a {{rate}} {{currency}} all'ora.",
     "factsService": "{{count}} addetti offrono {{service}} a {{location}}.",
     "factsServiceOne": "{{count}} addetto offre {{service}} a {{location}}.",
-    "factsCountry": "{{count}} città in {{country}} hanno addetti alle pulizie su Linpura, tra cui {{cities}}.",
-    "factsCountryOne": "{{count}} città in {{country}} ha addetti alle pulizie su Linpura: {{cities}}.",
-    "citiesIn": "Città in {{country}}",
+    "factsCountry": "{{count}} città {{inCountry}} hanno addetti alle pulizie su Linpura, tra cui {{cities}}.",
+    "factsCountryOne": "{{count}} città {{inCountry}} ha addetti alle pulizie su Linpura: {{cities}}.",
+    "citiesIn": "Città {{inCountry}}",
     "servicesIn": "Servizi a {{location}}",
     "byCountry": "Esplora per paese",
     "byLocation": "Esplora per località",
     "cleaners": "Addetti alle pulizie",
     "clients": "Richieste di lavoro",
     "service": "Servizio",
-    "anyService": "Qualsiasi servizio"
+    "anyService": "Qualsiasi servizio",
+    "country": {
+      "portugal": {
+        "name": "Portogallo",
+        "in": "in Portogallo"
+      },
+      "germany": {
+        "name": "Germania",
+        "in": "in Germania"
+      },
+      "france": {
+        "name": "Francia",
+        "in": "in Francia"
+      },
+      "spain": {
+        "name": "Spagna",
+        "in": "in Spagna"
+      },
+      "italy": {
+        "name": "Italia",
+        "in": "in Italia"
+      },
+      "switzerland": {
+        "name": "Svizzera",
+        "in": "in Svizzera"
+      },
+      "netherlands": {
+        "name": "Paesi Bassi",
+        "in": "nei Paesi Bassi"
+      },
+      "united-kingdom": {
+        "name": "Regno Unito",
+        "in": "nel Regno Unito"
+      },
+      "united-states": {
+        "name": "Stati Uniti",
+        "in": "negli Stati Uniti"
+      }
+    }
   },
   "tabs": {
     "profile": "Profilo",

@@ -52,8 +52,11 @@
     "browseAll": "Ver todos",
     "pageTitle": "Encontrar um profissional de limpeza",
     "titleInLocation": "Profissionais de limpeza em {{location}}",
+    "titleInCountry": "Profissionais de limpeza {{inCountry}}",
     "leadInLocation": "Compare profissionais de limpeza verificados em {{location}} por serviço, valor à hora e disponibilidade.",
+    "leadInCountry": "Compare profissionais de limpeza verificados {{inCountry}} por serviço, valor à hora e disponibilidade.",
     "seoDescription": "Encontre um profissional de limpeza de confiança em {{location}} na Linpura. Compare perfis verificados por serviço, valor à hora e disponibilidade, e combine os detalhes numa conversa privada.",
+    "seoDescriptionCountry": "Encontre um profissional de limpeza de confiança {{inCountry}} na Linpura. Compare perfis verificados por serviço, valor à hora e disponibilidade, e combine os detalhes numa conversa privada.",
     "titleInLocationService": "{{service}} em {{location}}",
     "leadInLocationService": "Compare profissionais de limpeza verificados que fazem {{service}} em {{location}}.",
     "seoDescriptionService": "Marque {{service}} em {{location}} na Linpura. Compare perfis verificados por valor à hora e disponibilidade, e combine os detalhes numa conversa privada.",
@@ -69,16 +72,54 @@
     "factsServiceSingleRateOne": "{{count}} profissional oferece {{service}} em {{location}}, a {{rate}} {{currency}} por hora.",
     "factsService": "{{count}} profissionais oferecem {{service}} em {{location}}.",
     "factsServiceOne": "{{count}} profissional oferece {{service}} em {{location}}.",
-    "factsCountry": "{{count}} cidades em {{country}} têm profissionais de limpeza na Linpura, incluindo {{cities}}.",
-    "factsCountryOne": "{{count}} cidade em {{country}} tem profissionais de limpeza na Linpura: {{cities}}.",
-    "citiesIn": "Cidades em {{country}}",
+    "factsCountry": "{{count}} cidades {{inCountry}} têm profissionais de limpeza na Linpura, incluindo {{cities}}.",
+    "factsCountryOne": "{{count}} cidade {{inCountry}} tem profissionais de limpeza na Linpura: {{cities}}.",
+    "citiesIn": "Cidades {{inCountry}}",
     "servicesIn": "Serviços em {{location}}",
     "byCountry": "Explorar por país",
     "byLocation": "Explorar por localidade",
     "cleaners": "Profissionais de limpeza",
     "clients": "Pedidos de serviço",
     "service": "Serviço",
-    "anyService": "Qualquer serviço"
+    "anyService": "Qualquer serviço",
+    "country": {
+      "portugal": {
+        "name": "Portugal",
+        "in": "em Portugal"
+      },
+      "germany": {
+        "name": "Alemanha",
+        "in": "na Alemanha"
+      },
+      "france": {
+        "name": "França",
+        "in": "em França"
+      },
+      "spain": {
+        "name": "Espanha",
+        "in": "em Espanha"
+      },
+      "italy": {
+        "name": "Itália",
+        "in": "em Itália"
+      },
+      "switzerland": {
+        "name": "Suíça",
+        "in": "na Suíça"
+      },
+      "netherlands": {
+        "name": "Países Baixos",
+        "in": "nos Países Baixos"
+      },
+      "united-kingdom": {
+        "name": "Reino Unido",
+        "in": "no Reino Unido"
+      },
+      "united-states": {
+        "name": "Estados Unidos",
+        "in": "nos Estados Unidos"
+      }
+    }
   },
   "tabs": {
     "profile": "Perfil",

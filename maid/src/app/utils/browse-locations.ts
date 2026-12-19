@@ -228,7 +228,7 @@ export function browseFact(
 }
 
 export function countryFact(
-  countryName: string,
+  inCountry: string,
   cities: readonly BrowseLocation[],
 ): { key: string; params: Record<string, string> } | null {
   if (!cities.length) {
@@ -238,7 +238,7 @@ export function countryFact(
     key: 'browse.factsCountry',
     params: {
       count: String(cities.length),
-      country: countryName,
+      inCountry,
       cities: cities
         .slice(0, 3)
         .map((city) => city.locationName)

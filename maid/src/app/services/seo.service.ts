@@ -32,10 +32,10 @@ const OG_LOCALE: Record<string, string> = {
   nl: 'nl_NL',
 };
 
+// The auth pages are only a form, which Google reports as a soft 404.
 const INDEXABLE = new Set([
   '',
   'browse',
-  'register',
   'terms-conditions',
   'privacy',
   'profile-view',
@@ -65,6 +65,8 @@ export class SeoService {
             'browse.pageTitle',
             'browse.titleInLocation',
             'browse.seoDescription',
+            'browse.titleInCountry',
+            'browse.seoDescriptionCountry',
             'browse.titleInLocationService',
             'browse.seoDescriptionService',
             'browse.factsRate',
@@ -187,7 +189,8 @@ export class SeoService {
 
     if (page === 'browse' && browseLocation) {
       const place =
-        browseLocation.location?.locationName ?? browseLocation.country.name;
+        browseLocation.location?.locationName ??
+        this.text(`browse.country.${browseLocation.country.slug}.name`);
       this.setJsonLd({
         '@context': 'https://schema.org',
         '@graph': [
@@ -265,7 +268,7 @@ export class SeoService {
     const trail = [
       { name: this.text('browse.pageTitle'), path: base },
       {
-        name: resolved.country.name,
+        name: this.text(`browse.country.${resolved.country.slug}.name`),
         path: `${base}/${resolved.country.slug}`,
       },
     ];
@@ -435,20 +438,19 @@ export class SeoService {
       }
 
       if (resolved) {
+        const inCountry = this.text(`browse.country.${resolved.country.slug}.in`);
         const countryLine = this.translated(
           countryFact(
-            resolved.country.name,
+            inCountry,
             this.browseLocations.snapshotCities(resolved.country.slug),
           ),
         );
         return {
-          title: `${this.textWith('browse.titleInLocation', { location: resolved.country.name })} — Linpura`,
+          title: `${this.textWith('browse.titleInCountry', { inCountry })} — Linpura`,
           description:
             countryLine ||
             this.clip(
-              this.textWith('browse.seoDescription', {
-                location: resolved.country.name,
-              }),
+              this.textWith('browse.seoDescriptionCountry', { inCountry }),
             ),
         };
       }

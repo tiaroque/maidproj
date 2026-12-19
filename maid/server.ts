@@ -73,7 +73,7 @@ const locales = new Set(['en', 'pt', 'fr', 'de', 'it', 'es', 'nl']);
 export const ssrLocaleStorage = new AsyncLocalStorage<string>();
 (globalThis as any).__SSR_LOCALE_STORAGE__ = ssrLocaleStorage;
 
-const publicPages = ['', 'browse', 'register', 'terms-conditions', 'privacy'];
+const publicPages = ['', 'browse', 'terms-conditions', 'privacy'];
 
 interface SitemapLocationService {
   service: string;
