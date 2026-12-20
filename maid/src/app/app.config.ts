@@ -28,10 +28,11 @@ import {
 } from '@angular/common/http';
 import { authInterceptor } from './interceptors/auth.interceptor';
 import { CookieService } from 'ngx-cookie-service';
-import { provideTranslateLoader, provideTranslateService, TranslateService } from "@ngx-translate/core";
+import { provideTranslateLoader, provideTranslateParser, provideTranslateService, TranslateService } from "@ngx-translate/core";
 import { firstValueFrom } from 'rxjs';
 import { CompiledLocaleLocationStrategy } from '../locale/compiled-locale-location-strategy';
 import { CompiledTranslateLoader } from '../locale/compiled-translate-loader';
+import { PlaceAwareParser } from './i18n/place-aware-parser';
 import { PublicPreloadStrategy } from './public-preload.strategy';
 import { SeoService } from './services/seo.service';
 import { LanguageService } from './services/shared/language-service.service';
@@ -79,6 +80,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(withInterceptors([authInterceptor])),
     provideTranslateService({
       loader: provideTranslateLoader(CompiledTranslateLoader),
+      parser: provideTranslateParser(PlaceAwareParser),
       fallbackLang: 'en',
     }),
     // provideStore(),

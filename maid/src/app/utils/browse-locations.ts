@@ -308,3 +308,24 @@ export function countryFact(
     },
   };
 }
+
+/**
+ * Portuguese places whose name takes the article, so "em" contracts with it:
+ * "no Porto", "na Maia". Every other place keeps "em" ("em Lisboa").
+ */
+const PT_PLACE_ARTICLES: Record<string, 'no' | 'na'> = Object.fromEntries(
+  (
+    [
+      ['no', ['Porto', 'Algarve', 'Alentejo', 'Barreiro', 'Bombarral', 'Cartaxo',
+        'Entroncamento', 'Funchal', 'Fundão', 'Montijo', 'Seixal']],
+      ['na', ['Amadora', 'Batalha', 'Chamusca', 'Covilhã', 'Ericeira', 'Figueira da Foz',
+        'Golegã', 'Guarda', 'Lourinhã', 'Lousã', 'Maia', 'Marinha Grande', 'Mealhada',
+        'Moita', 'Nazaré', 'Póvoa de Varzim', 'Trofa']],
+    ] as const
+  ).flatMap(([article, names]) => names.map((name) => [foldName(name), article])),
+);
+
+/** "no" or "na" when a Portuguese place name takes the article, else undefined. */
+export function ptPlaceArticle(place: string): 'no' | 'na' | undefined {
+  return PT_PLACE_ARTICLES[foldName(place)];
+}
