@@ -5,8 +5,6 @@ import {
   effect,
   inject,
   input,
-  OnDestroy,
-  OnInit,
   PLATFORM_ID,
   signal,
   ChangeDetectionStrategy,
@@ -24,7 +22,6 @@ import { ChatStore } from '../../services/admin/signals/store';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { UtilsService } from '../../services/utils.service';
 import { Router, RouterLink } from '@angular/router';
-import { Subscription, switchMap } from 'rxjs';
 import {
   currencyForCountry,
   DayKey,
@@ -81,7 +78,7 @@ export interface ProfilePhotoSlot {
   templateUrl: './profile-view.component.html',
   host: { class: 'block' },
 })
-export class ProfileViewComponent implements OnInit, OnDestroy {
+export class ProfileViewComponent {
   storeChat = inject(ChatStore);
   utilsService = inject(UtilsService);
   languageService = inject(LanguageService);
@@ -95,7 +92,6 @@ export class ProfileViewComponent implements OnInit, OnDestroy {
 
   userProfileDetails = input.required<UserDetailsObject>();
   isAnonymous = input(false);
-  sub: Subscription = new Subscription();
   lang = this.languageService.defaultLang;
 
   readonly user = computed<UserProfileModel>(() => {
@@ -378,16 +374,6 @@ export class ProfileViewComponent implements OnInit, OnDestroy {
     });
   }
 
-  async ngOnInit() {
-    const lang = this.translateService.currentLang;
-    await this.storeChat.loadCountries(lang);
-
-    const sub = this.translateService.onLangChange
-      .pipe(switchMap((event) => this.storeChat.loadCountries(event.lang)))
-      .subscribe();
-    this.sub.add(sub);
-  }
-
   open(photo: Photo, index: number) {
     if (this.isAnonymous()) {
       return;
@@ -417,9 +403,5 @@ export class ProfileViewComponent implements OnInit, OnDestroy {
           this.utilsService.alert(userUnavaliable, close);
         },
       });
-  }
-
-  ngOnDestroy(): void {
-    this.sub.unsubscribe();
   }
 }
