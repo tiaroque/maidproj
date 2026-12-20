@@ -128,6 +128,37 @@ export function countryLabel(
   }
 }
 
+const foldName = (value: string) =>
+  value.normalize('NFD').replace(/\p{M}/gu, '').trim().toLowerCase();
+
+/**
+ * The town and country to show for a profile. Some members type the country
+ * as their town ("Portugal"), which would read "Portugal · Portugal"; then
+ * only the translated country is shown.
+ */
+export function placeParts(
+  town: string | undefined,
+  code: string | undefined,
+  country: string,
+): string[] {
+  const place = town?.trim() ?? '';
+  if (place && code) {
+    const names = [country, code, countryByCode(code)?.name];
+    try {
+      names.push(
+        new Intl.DisplayNames(['en'], { type: 'region' }).of(code.toUpperCase()),
+      );
+    } catch {
+      // An unknown code has no English name to compare with.
+    }
+    const folded = foldName(place);
+    if (names.some((name) => name && foldName(name) === folded)) {
+      return [country || place];
+    }
+  }
+  return [place, country].filter(Boolean);
+}
+
 export function serviceBySlug(slug: string | undefined): ServiceKey | undefined {
   return slug ? SERVICE_BY_SLUG.get(slug.toLowerCase()) : undefined;
 }

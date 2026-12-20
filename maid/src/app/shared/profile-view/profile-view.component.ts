@@ -41,7 +41,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { VerifiedBadgeComponent } from '../verified-badge/verified-badge.component';
 import { CountKeyPipe, countKey } from '../../utils/count-key';
-import { countryLabel } from '../../utils/browse-locations';
+import { countryLabel, placeParts } from '../../utils/browse-locations';
 
 export type UserProfileModel = UserModel & { locationName: string } & {
   countryName: string;
@@ -202,7 +202,7 @@ export class ProfileViewComponent implements OnInit, OnDestroy {
 
   readonly facts = computed<ProfileFact[]>(() => {
     const profile = this.user();
-    const location = [profile.locationName, profile.countryName]
+    const location = placeParts(profile.locationName, profile.country, profile.countryName)
       .filter(Boolean)
       .join(', ');
 
@@ -341,7 +341,7 @@ export class ProfileViewComponent implements OnInit, OnDestroy {
 
   readonly locationLine = computed(() => {
     const profile = this.user();
-    return [profile.locationName, profile.countryName]
+    return placeParts(profile.locationName, profile.country, profile.countryName)
       .filter(Boolean)
       .join(' · ');
   });
