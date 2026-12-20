@@ -97,6 +97,37 @@ export function countryByCode(code: string | undefined) {
   return code ? BY_CODE.get(code.toUpperCase()) : undefined;
 }
 
+/**
+ * A country code (as stored on a profile) as a name in the page's language:
+ * the browse.country.<slug>.name translation for the countries with browse
+ * pages, so both read the same, and the runtime's region names for the rest.
+ */
+export function countryLabel(
+  code: string | undefined,
+  lang: string,
+  translate: (key: string) => unknown,
+): string {
+  if (!code) {
+    return '';
+  }
+  const known = countryByCode(code);
+  if (known) {
+    const name = translate(`browse.country.${known.slug}.name`);
+    if (typeof name === 'string' && !name.startsWith('browse.')) {
+      return name;
+    }
+  }
+  try {
+    const locale = lang === 'pt' ? 'pt-PT' : lang;
+    return (
+      new Intl.DisplayNames([locale], { type: 'region' }).of(code.toUpperCase()) ??
+      code
+    );
+  } catch {
+    return code;
+  }
+}
+
 export function serviceBySlug(slug: string | undefined): ServiceKey | undefined {
   return slug ? SERVICE_BY_SLUG.get(slug.toLowerCase()) : undefined;
 }

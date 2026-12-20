@@ -17,6 +17,7 @@ import {
   countryFact,
   ResolvedBrowseLocation,
   SERVICE_SLUGS,
+  countryLabel,
 } from '../utils/browse-locations';
 import { countKey } from '../utils/count-key';
 
@@ -326,7 +327,7 @@ export class SeoService {
     lang: string,
     copy: { title: string; description: string },
   ) {
-    const place = user.locationName || user.country || '';
+    const place = user.locationName || this.countryName(user.country);
     const languages = this.languageService
       .getLanguagesMenu()
       .filter((item) => user.languages?.includes(item.value))
@@ -461,7 +462,7 @@ export class SeoService {
       const user = details?.user;
       const name = user?.name?.trim();
       const city = user?.locationName?.trim();
-      const place = city || user?.country;
+      const place = city || this.countryName(user?.country);
       const role =
         user?.userType === 'Cleaner'
           ? 'Cleaner'
@@ -573,6 +574,12 @@ export class SeoService {
       route = route.parent;
     }
     return undefined;
+  }
+
+  private countryName(code: string | undefined) {
+    return countryLabel(code, this.languageService.defaultLang(), (key) =>
+      this.translate.instant(key),
+    );
   }
 
   private text(key: string) {

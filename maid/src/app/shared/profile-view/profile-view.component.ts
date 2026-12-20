@@ -41,6 +41,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIcon } from '@angular/material/icon';
 import { VerifiedBadgeComponent } from '../verified-badge/verified-badge.component';
 import { CountKeyPipe, countKey } from '../../utils/count-key';
+import { countryLabel } from '../../utils/browse-locations';
 
 export type UserProfileModel = UserModel & { locationName: string } & {
   countryName: string;
@@ -99,8 +100,6 @@ export class ProfileViewComponent implements OnInit, OnDestroy {
 
   readonly user = computed<UserProfileModel>(() => {
     const user = this.userProfileDetails().user;
-    const countries = this.storeChat.nationalityEntities();
-    const country = countries.find((item) => item.value === user.country);
     const languages = this.languageService.getLanguagesMenu();
     const userLanguages = languages
       .filter((lang) => user.languages?.includes(lang.value))
@@ -109,7 +108,10 @@ export class ProfileViewComponent implements OnInit, OnDestroy {
     return {
       ...user,
       locationName: user.locationName ?? '',
-      countryName: country?.name || '',
+      // Profiles store a country code ("PT"); show it as a translated name.
+      countryName: countryLabel(user.country, this.lang(), (key) =>
+        this.translateService.instant(key),
+      ),
       languagesNames: userLanguages,
     };
   });
@@ -200,7 +202,7 @@ export class ProfileViewComponent implements OnInit, OnDestroy {
 
   readonly facts = computed<ProfileFact[]>(() => {
     const profile = this.user();
-    const location = [profile.locationName, profile.country]
+    const location = [profile.locationName, profile.countryName]
       .filter(Boolean)
       .join(', ');
 
@@ -339,7 +341,9 @@ export class ProfileViewComponent implements OnInit, OnDestroy {
 
   readonly locationLine = computed(() => {
     const profile = this.user();
-    return [profile.locationName, profile.country].filter(Boolean).join(' · ');
+    return [profile.locationName, profile.countryName]
+      .filter(Boolean)
+      .join(' · ');
   });
 
   showViewer = signal<{ index: number }>({ index: -1 });
