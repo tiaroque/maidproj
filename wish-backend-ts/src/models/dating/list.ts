@@ -395,9 +395,9 @@ export const buildSitemapLocations = (
   // municipality of Porto and one who picked the district of Porto. Both get
   // the same /browse/portugal/porto address, and the listing for the outer
   // place already includes the inner one (locationFilter matches by prefix),
-  // so the inner entry is folded into the outer one and each cleaner counted
-  // once. Unrelated places that share a name (two parishes in different
-  // districts) are not inside each other and stay apart.
+  // so only the outer one becomes a page. Unrelated places that share a
+  // name (two parishes in different districts) are not inside each other and
+  // stay apart.
   const outerOf = new Map<string, string>();
   for (const place of places) {
     const outer = places
@@ -413,56 +413,53 @@ export const buildSitemapLocations = (
       outerOf.set(placeKey(place), placeKey(outer));
     }
   }
-  const home = (entry: RawPlace) =>
-    outerOf.get(placeKey(entry)) ?? placeKey(entry);
 
-  // Outer and standalone places first, so their own name and location are
-  // the ones kept; then every inner place adds its cleaners to its outer one.
-  const merged = new Map<string, MergedPlace & { locationName: string }>();
-  for (const place of places) {
-    if (!outerOf.has(placeKey(place))) {
-      merged.set(placeKey(place), { ...place, uids: new Set(place.uids) });
-    }
-  }
-  for (const place of places) {
-    if (outerOf.has(placeKey(place))) {
-      mergeInto(merged.get(home(place))!, place);
-    }
-  }
+  // Each page lists every cleaner whose home or covered area is inside its
+  // place (locationFilter matches by prefix), so a place counts the cleaners,
+  // services and rates of everything inside it too. That keeps "2 cleaners in
+  // Porto" equal to the cleaners the Porto page actually shows.
+  const inside = (outer: RawPlace, entry: RawPlace) =>
+    entry.country === outer.country && entry.location.startsWith(outer.location);
 
-  const serviceSets = new Map<string, Map<string, MergedPlace>>();
-  for (const entry of services) {
-    const key = home(entry);
-    const byService = serviceSets.get(key) ?? new Map<string, MergedPlace>();
-    const target = byService.get(entry.service);
-    if (target) {
-      mergeInto(target, entry);
-    } else {
-      byService.set(entry.service, { ...entry, uids: new Set(entry.uids) });
-    }
-    serviceSets.set(key, byService);
-  }
+  const pages = places.filter((place) => !outerOf.has(placeKey(place)));
+  return pages
+    .map((page) => {
+      const total: MergedPlace = { ...page, uids: new Set() };
+      places.filter((entry) => inside(page, entry)).forEach((entry) => mergeInto(total, entry));
 
-  return [...merged.entries()]
-    .map(([key, place]) => ({
-      country: place.country,
-      location: place.location,
-      locationName: place.locationName,
-      count: place.uids.size,
-      indexable: place.uids.size >= indexMin,
-      minRate: finiteRate(place.minRate),
-      maxRate: finiteRate(place.maxRate),
-      services: [...(serviceSets.get(key)?.entries() ?? [])]
-        .map(([service, entry]) => ({
-          service,
-          count: entry.uids.size,
-          indexable: entry.uids.size >= serviceIndexMin,
-          minRate: finiteRate(entry.minRate),
-          maxRate: finiteRate(entry.maxRate),
-        }))
-        .filter((entry) => entry.count >= pageMin)
-        .sort((a, b) => b.count - a.count),
-    }))
+      const byService = new Map<string, MergedPlace>();
+      for (const entry of services) {
+        if (!inside(page, entry)) {
+          continue;
+        }
+        const target = byService.get(entry.service);
+        if (target) {
+          mergeInto(target, entry);
+        } else {
+          byService.set(entry.service, { ...entry, uids: new Set(entry.uids) });
+        }
+      }
+
+      return {
+        country: page.country,
+        location: page.location,
+        locationName: page.locationName,
+        count: total.uids.size,
+        indexable: total.uids.size >= indexMin,
+        minRate: finiteRate(total.minRate),
+        maxRate: finiteRate(total.maxRate),
+        services: [...byService.entries()]
+          .map(([service, entry]) => ({
+            service,
+            count: entry.uids.size,
+            indexable: entry.uids.size >= serviceIndexMin,
+            minRate: finiteRate(entry.minRate),
+            maxRate: finiteRate(entry.maxRate),
+          }))
+          .filter((entry) => entry.count >= pageMin)
+          .sort((a, b) => b.count - a.count),
+      };
+    })
     .filter((place) => place.count >= pageMin)
     .sort((a, b) => b.count - a.count);
 };
