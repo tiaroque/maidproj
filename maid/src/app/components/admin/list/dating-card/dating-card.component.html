@@ -98,8 +98,8 @@
             />
           </svg>
           <span class="profile-card-place-text"
-            >{{ user.locationName
-            }}@if (user.country) {<span>, {{ user.country }}</span>}</span
+            >{{ place().town
+            }}@if (place().country) {<span>, {{ place().country }}</span>}</span
           >
         </p>
       }

@@ -14,6 +14,7 @@ import { S3UrlPipe } from '../../../../utils/s3-url';
 import { Router, RouterLink } from '@angular/router';
 import { SliceDescriptionPipe } from '../../../../utils/pipes/sliceDescription.pipe';
 import { UserDetailsObject } from '../../../../services/admin/interfaces/user.interface';
+import { countryLabel, placeParts } from '../../../../utils/browse-locations';
 import {
   TranslatePipe,
   TranslateService,
@@ -58,6 +59,17 @@ export class DatingCardComponent {
   avatarSrc = computed(() => {
     const user = this.userDating().user;
     return avatarSrc(user.uid, user.avatar);
+  });
+
+  // The country in the page language ("Portogallo"), not the stored code
+  // ("PT"); a town typed as the country name is shown once.
+  place = computed(() => {
+    const user = this.userDating().user;
+    const country = countryLabel(user.country, this.lang() || 'en', (key) =>
+      this.translateService.instant(key),
+    );
+    const [town = '', second = ''] = placeParts(user.locationName, user.country, country);
+    return { town, country: second };
   });
 
   services = computed(() => this.userDating().user.services ?? []);

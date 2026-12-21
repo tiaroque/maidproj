@@ -14,7 +14,7 @@ import {
 } from '@angular/core';
 import { catchError, of, Subject } from 'rxjs';
 import { isPlatformBrowser, NgOptimizedImage } from '@angular/common';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { Router, RouterLink } from '@angular/router';
 import { LanguageService } from '../../../services/shared/language-service.service';
 import { HeaderComponent } from '../header/header.component';
@@ -30,6 +30,7 @@ import {
 import { avatarSrc } from '../../../utils/avatar';
 import { S3UrlPipe } from '../../../utils/s3-url';
 import { BrowseLocationsService } from '../../../services/shared/browse-locations.service';
+import { countryLabel, placeParts } from '../../../utils/browse-locations';
 
 @Component({
   selector: 'app-home',
@@ -52,7 +53,17 @@ export class HomeComponent implements OnInit, OnDestroy {
 
   readonly languageService = inject(LanguageService);
   lang = this.languageService.defaultLang;
+  private readonly translate = inject(TranslateService);
   readonly showPricing = false;
+
+  /** Town and translated country ("Porto", "Portogallo") for a member card. */
+  place(town: string | undefined, code: string | undefined) {
+    const country = countryLabel(code, this.lang() || 'en', (key) =>
+      this.translate.instant(key),
+    );
+    const [first = '', second = ''] = placeParts(town, code, country);
+    return { town: first, country: second };
+  }
   private readonly browseLocations = inject(BrowseLocationsService);
   readonly featuredCities = toSignal(this.browseLocations.featuredCities(), {
     initialValue: [],

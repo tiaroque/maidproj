@@ -437,9 +437,10 @@
                     </span>
                     @if (user.locationName) {
                       <span class="block truncate text-xs text-white/60">
-                        {{ user.locationName }}
-                        @if (user.country) {
-                          , {{ user.country }}
+                        @let where = place(user.locationName, user.country);
+                        {{ where.town }}
+                        @if (where.country) {
+                          , {{ where.country }}
                         }
                       </span>
                     }

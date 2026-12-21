@@ -240,6 +240,8 @@ export class SeoService {
             '@type': 'Organization',
             '@id': `${SITE_ORIGIN}/#organization`,
             name: 'Linpura',
+            // People often search the brand as "Limpura" or "Limpora".
+            alternateName: ['Limpura', 'Limpora'],
             url: SITE_ORIGIN,
             logo: `${SITE_ORIGIN}/assets/images/logo-mop.png`,
             sameAs: [
