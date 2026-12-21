@@ -350,6 +350,123 @@ const INDEX_MIN = () => positiveEnv("BROWSE_INDEX_MIN_PROFILES", 5);
 const SERVICE_INDEX_MIN = () =>
   positiveEnv("BROWSE_SERVICE_INDEX_MIN_PROFILES", 3);
 
+interface RawPlace {
+  country: string;
+  location: string;
+  uids: string[];
+  minRate: number | null;
+  maxRate: number | null;
+}
+
+interface MergedPlace extends Omit<RawPlace, "uids"> {
+  uids: Set<string>;
+}
+
+const placeKey = (place: { country: string; location: string }) =>
+  `${place.country}${place.location}`;
+
+const sameName = (a: string, b: string) =>
+  a.localeCompare(b, undefined, { sensitivity: "base" }) === 0;
+
+const lower = (a: number | null, b: number | null) =>
+  a === null ? b : b === null ? a : Math.min(a, b);
+const higher = (a: number | null, b: number | null) =>
+  a === null ? b : b === null ? a : Math.max(a, b);
+
+/** Adds another entry's cleaners and rates to a merged place. */
+const mergeInto = (target: MergedPlace, entry: RawPlace) => {
+  entry.uids.forEach((uid) => target.uids.add(uid));
+  target.minRate = lower(target.minRate, entry.minRate);
+  target.maxRate = higher(target.maxRate, entry.maxRate);
+};
+
+/**
+ * Turns the per-place cleaner sets into the location index: counts, index
+ * flags and each place's services.
+ */
+export const buildSitemapLocations = (
+  places: Array<RawPlace & { locationName: string }>,
+  services: Array<RawPlace & { service: string }>,
+  pageMin: number,
+  indexMin: number,
+  serviceIndexMin: number
+): SitemapLocation[] => {
+  // One place can appear twice under the same name: a cleaner who picked the
+  // municipality of Porto and one who picked the district of Porto. Both get
+  // the same /browse/portugal/porto address, and the listing for the outer
+  // place already includes the inner one (locationFilter matches by prefix),
+  // so the inner entry is folded into the outer one and each cleaner counted
+  // once. Unrelated places that share a name (two parishes in different
+  // districts) are not inside each other and stay apart.
+  const outerOf = new Map<string, string>();
+  for (const place of places) {
+    const outer = places
+      .filter(
+        (other) =>
+          other !== place &&
+          other.country === place.country &&
+          sameName(other.locationName, place.locationName) &&
+          place.location.startsWith(other.location),
+      )
+      .sort((a, b) => a.location.length - b.location.length)[0];
+    if (outer) {
+      outerOf.set(placeKey(place), placeKey(outer));
+    }
+  }
+  const home = (entry: RawPlace) =>
+    outerOf.get(placeKey(entry)) ?? placeKey(entry);
+
+  // Outer and standalone places first, so their own name and location are
+  // the ones kept; then every inner place adds its cleaners to its outer one.
+  const merged = new Map<string, MergedPlace & { locationName: string }>();
+  for (const place of places) {
+    if (!outerOf.has(placeKey(place))) {
+      merged.set(placeKey(place), { ...place, uids: new Set(place.uids) });
+    }
+  }
+  for (const place of places) {
+    if (outerOf.has(placeKey(place))) {
+      mergeInto(merged.get(home(place))!, place);
+    }
+  }
+
+  const serviceSets = new Map<string, Map<string, MergedPlace>>();
+  for (const entry of services) {
+    const key = home(entry);
+    const byService = serviceSets.get(key) ?? new Map<string, MergedPlace>();
+    const target = byService.get(entry.service);
+    if (target) {
+      mergeInto(target, entry);
+    } else {
+      byService.set(entry.service, { ...entry, uids: new Set(entry.uids) });
+    }
+    serviceSets.set(key, byService);
+  }
+
+  return [...merged.entries()]
+    .map(([key, place]) => ({
+      country: place.country,
+      location: place.location,
+      locationName: place.locationName,
+      count: place.uids.size,
+      indexable: place.uids.size >= indexMin,
+      minRate: finiteRate(place.minRate),
+      maxRate: finiteRate(place.maxRate),
+      services: [...(serviceSets.get(key)?.entries() ?? [])]
+        .map(([service, entry]) => ({
+          service,
+          count: entry.uids.size,
+          indexable: entry.uids.size >= serviceIndexMin,
+          minRate: finiteRate(entry.minRate),
+          maxRate: finiteRate(entry.maxRate),
+        }))
+        .filter((entry) => entry.count >= pageMin)
+        .sort((a, b) => b.count - a.count),
+    }))
+    .filter((place) => place.count >= pageMin)
+    .sort((a, b) => b.count - a.count);
+};
+
 // Cleaners are findable where they live and in every area they cover, which is
 // how placeMatch() filters the listing, so both are counted here. One cleaner
 // reachable in a place through several of those routes still counts once,
@@ -362,15 +479,8 @@ export const getSitemapLocations = async (
   const [result] = await getDb()
     .collection("users")
     .aggregate<{
-      locations: Array<Omit<SitemapLocation, "indexable" | "services">>;
-      services: Array<{
-        country: string;
-        location: string;
-        service: string;
-        count: number;
-        minRate: number | null;
-        maxRate: number | null;
-      }>;
+      locations: Array<RawPlace & { locationName: string }>;
+      services: Array<RawPlace & { service: string }>;
     }>([
       {
         $match: {
@@ -435,13 +545,11 @@ export const getSitemapLocations = async (
                 country: "$_id.country",
                 location: "$_id.location",
                 locationName: 1,
-                count: { $size: "$uids" },
+                uids: 1,
                 minRate: 1,
                 maxRate: 1,
               },
             },
-            { $match: { count: { $gte: pageMin } } },
-            { $sort: { count: -1 } },
           ],
           services: [
             { $unwind: "$services" },
@@ -463,41 +571,24 @@ export const getSitemapLocations = async (
                 country: "$_id.country",
                 location: "$_id.location",
                 service: "$_id.service",
-                count: { $size: "$uids" },
+                uids: 1,
                 minRate: 1,
                 maxRate: 1,
               },
             },
-            { $match: { count: { $gte: pageMin } } },
-            { $sort: { count: -1 } },
           ],
         },
       },
     ])
     .toArray();
 
-  const servicesByPlace = new Map<string, SitemapLocationService[]>();
-  for (const entry of result?.services ?? []) {
-    const key = `${entry.country}${entry.location}`;
-    const list = servicesByPlace.get(key) ?? [];
-    list.push({
-      service: entry.service,
-      count: entry.count,
-      indexable: entry.count >= serviceIndexMin,
-      minRate: finiteRate(entry.minRate),
-      maxRate: finiteRate(entry.maxRate),
-    });
-    servicesByPlace.set(key, list);
-  }
-
-  return (result?.locations ?? []).map((location) => ({
-    ...location,
-    indexable: location.count >= indexMin,
-    minRate: finiteRate(location.minRate),
-    maxRate: finiteRate(location.maxRate),
-    services:
-      servicesByPlace.get(`${location.country}${location.location}`) ?? [],
-  }));
+  return buildSitemapLocations(
+    result?.locations ?? [],
+    result?.services ?? [],
+    pageMin,
+    indexMin,
+    serviceIndexMin
+  );
 };
 
 const latestDate = (...values: unknown[]) => {
