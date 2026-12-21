@@ -141,6 +141,29 @@
     </div>
   </main>
 
+  @if (priceLines().length && browseLocation()?.service; as picked) {
+    @let serviceName = "services." + picked.service | translate;
+    <section class="px-6 pb-14">
+      <div class="container mx-auto max-w-3xl">
+        <h2 class="text-2xl font-bold text-[#12292c] md:text-3xl">
+          {{
+            "browse.price.title"
+              | translate: { service: serviceName, location: locationHeading() }
+          }}
+        </h2>
+        <p class="mt-4 leading-relaxed text-[#12292c]/70">
+          @for (line of priceLines(); track $index) {
+            {{ line }}
+          }
+        </p>
+        <p class="mt-4 leading-relaxed text-[#12292c]/70">
+          {{ "browse.price.factors" | translate }}
+          {{ "browse.price.confirm" | translate }}
+        </p>
+      </div>
+    </section>
+  }
+
   <!-- Crawlable paths between the location pages. Without them the country,
        city and service listings exist only in the sitemap, with nothing
        linking to them. -->

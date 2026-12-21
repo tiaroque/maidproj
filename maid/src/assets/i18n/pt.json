@@ -119,6 +119,15 @@
         "name": "Estados Unidos",
         "in": "nos Estados Unidos"
       }
+    },
+    "price": {
+      "title": "Preços: {{service}} em {{location}}",
+      "rate": "Os profissionais que oferecem este serviço em {{location}} cobram entre {{min}} e {{max}} {{currency}} por hora.",
+      "singleRate": "O preço deste serviço em {{location}} é de {{rate}} {{currency}} por hora.",
+      "example": "Por exemplo, {{hours}} horas custam entre {{low}} e {{high}} {{currency}}.",
+      "singleExample": "Por exemplo, {{hours}} horas custam {{total}} {{currency}}.",
+      "factors": "O preço final depende do tamanho e do estado da casa, da frequência das limpezas e de quem fornece os produtos de limpeza.",
+      "confirm": "Combine as horas e o preço com o profissional antes do serviço."
     }
   },
   "tabs": {

@@ -124,6 +124,15 @@ export const compiledMessages = {
         in: $localize`:@@browse.country.united-states.in:in the United States`,
       },
     },
+    price: {
+      title: $localize`:@@browse.price.title:Prices: {{service}} in {{location}}`,
+      rate: $localize`:@@browse.price.rate:Cleaners offering this service in {{location}} charge from {{min}} to {{max}} {{currency}} an hour.`,
+      singleRate: $localize`:@@browse.price.singleRate:The rate for this service in {{location}} is {{rate}} {{currency}} an hour.`,
+      example: $localize`:@@browse.price.example:For example, {{hours}} hours cost between {{low}} and {{high}} {{currency}}.`,
+      singleExample: $localize`:@@browse.price.singleExample:For example, {{hours}} hours cost {{total}} {{currency}}.`,
+      factors: $localize`:@@browse.price.factors:The final price depends on the size and condition of the home, how often you book, and who supplies the cleaning products.`,
+      confirm: $localize`:@@browse.price.confirm:Agree on the hours and the price with the cleaner before the visit.`,
+    },
   },
   tabs: {
     profile: $localize`:@@tabs.profile:Profile`,

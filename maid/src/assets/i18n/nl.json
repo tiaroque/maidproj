@@ -119,6 +119,15 @@
         "name": "Verenigde Staten",
         "in": "in de Verenigde Staten"
       }
+    },
+    "price": {
+      "title": "Prijzen: {{service}} in {{location}}",
+      "rate": "Schoonmakers die deze dienst aanbieden in {{location}} vragen {{min}} tot {{max}} {{currency}} per uur.",
+      "singleRate": "Het tarief voor deze dienst in {{location}} is {{rate}} {{currency}} per uur.",
+      "example": "{{hours}} uur kost bijvoorbeeld tussen {{low}} en {{high}} {{currency}}.",
+      "singleExample": "{{hours}} uur kost bijvoorbeeld {{total}} {{currency}}.",
+      "factors": "De uiteindelijke prijs hangt af van de grootte en staat van de woning, hoe vaak je boekt en wie de schoonmaakmiddelen levert.",
+      "confirm": "Spreek de uren en de prijs vooraf af met de schoonmaker."
     }
   },
   "tabs": {

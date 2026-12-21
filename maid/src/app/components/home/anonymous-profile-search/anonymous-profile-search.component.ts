@@ -20,6 +20,7 @@ import {
   BROWSE_COUNTRIES,
   BrowseLocation,
   browseFact,
+  servicePrice,
   countryFact,
   ResolvedBrowseLocation,
   SERVICE_SLUGS,
@@ -98,6 +99,19 @@ export class AnonymousProfileSearchComponent {
     ),
     { initialValue: [] as BrowseLocation[] },
   );
+
+  /**
+   * The price section of a service page, as translated sentences: the hourly
+   * range and a worked example. Empty when no cleaner listed a rate.
+   */
+  readonly priceLines = computed(() => {
+    this.lang();
+    const resolved = this.browseLocation();
+    const lines = resolved ? servicePrice(resolved) : null;
+    return (lines ?? [])
+      .map(({ key, params }) => this.translateService.instant(key, params))
+      .filter((line): line is string => typeof line === 'string');
+  });
 
   /** Services actually covered in the current city, for the same reason. */
   readonly cityServices = computed(

@@ -119,6 +119,15 @@
         "name": "USA",
         "in": "in den USA"
       }
+    },
+    "price": {
+      "title": "Preise: {{service}} in {{location}}",
+      "rate": "Reinigungskräfte, die diesen Service in {{location}} anbieten, verlangen {{min}} bis {{max}} {{currency}} pro Stunde.",
+      "singleRate": "Der Stundensatz für diesen Service in {{location}} liegt bei {{rate}} {{currency}}.",
+      "example": "{{hours}} Stunden kosten zum Beispiel zwischen {{low}} und {{high}} {{currency}}.",
+      "singleExample": "{{hours}} Stunden kosten zum Beispiel {{total}} {{currency}}.",
+      "factors": "Der Endpreis hängt von Größe und Zustand der Wohnung ab, davon, wie oft du buchst, und davon, wer die Reinigungsmittel stellt.",
+      "confirm": "Sprich Stunden und Preis vor dem Termin mit der Reinigungskraft ab."
     }
   },
   "tabs": {

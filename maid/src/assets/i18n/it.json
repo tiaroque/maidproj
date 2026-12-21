@@ -119,6 +119,15 @@
         "name": "Stati Uniti",
         "in": "negli Stati Uniti"
       }
+    },
+    "price": {
+      "title": "Prezzi: {{service}} a {{location}}",
+      "rate": "Gli addetti che offrono questo servizio a {{location}} chiedono da {{min}} a {{max}} {{currency}} all'ora.",
+      "singleRate": "La tariffa per questo servizio a {{location}} è di {{rate}} {{currency}} all'ora.",
+      "example": "Per esempio, {{hours}} ore costano tra {{low}} e {{high}} {{currency}}.",
+      "singleExample": "Per esempio, {{hours}} ore costano {{total}} {{currency}}.",
+      "factors": "Il prezzo finale dipende dalle dimensioni e dallo stato della casa, dalla frequenza delle prenotazioni e da chi fornisce i prodotti per la pulizia.",
+      "confirm": "Concorda le ore e il prezzo con l'addetto prima del servizio."
     }
   },
   "tabs": {

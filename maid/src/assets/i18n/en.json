@@ -119,6 +119,15 @@
         "name": "United States",
         "in": "in the United States"
       }
+    },
+    "price": {
+      "title": "Prices: {{service}} in {{location}}",
+      "rate": "Cleaners offering this service in {{location}} charge from {{min}} to {{max}} {{currency}} an hour.",
+      "singleRate": "The rate for this service in {{location}} is {{rate}} {{currency}} an hour.",
+      "example": "For example, {{hours}} hours cost between {{low}} and {{high}} {{currency}}.",
+      "singleExample": "For example, {{hours}} hours cost {{total}} {{currency}}.",
+      "factors": "The final price depends on the size and condition of the home, how often you book, and who supplies the cleaning products.",
+      "confirm": "Agree on the hours and the price with the cleaner before the visit."
     }
   },
   "tabs": {

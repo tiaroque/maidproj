@@ -329,3 +329,68 @@ const PT_PLACE_ARTICLES: Record<string, 'no' | 'na'> = Object.fromEntries(
 export function ptPlaceArticle(place: string): 'no' | 'na' | undefined {
   return PT_PLACE_ARTICLES[foldName(place)];
 }
+
+/**
+ * Hours a typical booking of each service takes, used only for the worked
+ * price example on a service page ("for example, 3 hours cost ..."). The page
+ * says it is an example; real bookings are agreed with the cleaner.
+ */
+const EXAMPLE_HOURS: Record<string, number> = {
+  regular: 3,
+  deep: 5,
+  ironing: 2,
+  laundry: 2,
+  windows: 3,
+  moveInOut: 6,
+  afterParty: 4,
+  kitchenAppliances: 2,
+  cooking: 3,
+  office: 3,
+  garage: 3,
+  stairs: 2,
+  ecoProducts: 3,
+};
+
+const money = (value: number) => String(Math.round(value * 100) / 100);
+
+/**
+ * The price section of a service page: the hourly range its cleaners list and
+ * what an example booking costs at those rates. Null when no rate is listed.
+ */
+export function servicePrice(
+  resolved: ResolvedBrowseLocation,
+): { key: string; params: Record<string, string> }[] | null {
+  const service = resolved.service;
+  const location = resolved.location;
+  if (!service || !location) {
+    return null;
+  }
+  const min = finiteRate(service.minRate);
+  const max = finiteRate(service.maxRate) ?? min;
+  if (min == null || max == null) {
+    return null;
+  }
+  const currency = currencyForCountry(location.country);
+  const place = location.locationName;
+  const hours = EXAMPLE_HOURS[service.service] ?? 3;
+  const hoursText = String(hours);
+  if (min === max) {
+    return [
+      { key: 'browse.price.singleRate', params: { location: place, rate: String(min), currency } },
+      {
+        key: 'browse.price.singleExample',
+        params: { hours: hoursText, total: money(min * hours), currency },
+      },
+    ];
+  }
+  return [
+    {
+      key: 'browse.price.rate',
+      params: { location: place, min: String(min), max: String(max), currency },
+    },
+    {
+      key: 'browse.price.example',
+      params: { hours: hoursText, low: money(min * hours), high: money(max * hours), currency },
+    },
+  ];
+}

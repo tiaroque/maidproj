@@ -119,6 +119,15 @@
         "name": "États-Unis",
         "in": "aux États-Unis"
       }
+    },
+    "price": {
+      "title": "Tarifs : {{service}} à {{location}}",
+      "rate": "Les aides ménagères qui proposent ce service à {{location}} demandent de {{min}} à {{max}} {{currency}} de l'heure.",
+      "singleRate": "Le tarif de ce service à {{location}} est de {{rate}} {{currency}} de l'heure.",
+      "example": "Par exemple, {{hours}} heures coûtent entre {{low}} et {{high}} {{currency}}.",
+      "singleExample": "Par exemple, {{hours}} heures coûtent {{total}} {{currency}}.",
+      "factors": "Le prix final dépend de la taille et de l'état du logement, de la fréquence des passages et de qui fournit les produits d'entretien.",
+      "confirm": "Mettez-vous d'accord sur les heures et le prix avec l'aide ménagère avant la prestation."
     }
   },
   "tabs": {
